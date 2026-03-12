@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Famous Person — Game Show</title>
+    <meta name="description" content="An interactive classroom game show: Guess the Famous Person with hints, timers, and dramatic reveals!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Slide Navigation (bottom bar) -->
+    <div class="nav-bar" id="navBar">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span class="slide-counter" id="slideCounter">1 / 1</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+    </div>
+
+    <!-- Scoreboard Toggle -->
+    <button class="scoreboard-toggle" id="scoreboardToggle" onclick="toggleScoreboard()">🏆 Scoreboard</button>
+    <div class="scoreboard-panel" id="scoreboardPanel">
+        <h3>🏆 Live Scoreboard</h3>
+        <div id="scoreboardContent">
+            <p class="scoreboard-empty">No scores yet! Start playing.</p>
+        </div>
+        <div class="scoreboard-actions">
+            <button onclick="addPlayer()">+ Add Player</button>
+            <button onclick="resetScores()">Reset</button>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE CONTAINER ==================== -->
+    <div class="slides-wrapper" id="slidesWrapper">
+
+        <!-- ========== SLIDE 1: TITLE ========== -->
+        <section class="slide slide-title active" data-slide="0">
+            <div class="title-decoration">
+                <div class="float-emoji e1">🎭</div>
+                <div class="float-emoji e2">🌟</div>
+                <div class="float-emoji e3">🎬</div>
+                <div class="float-emoji e4">🎤</div>
+                <div class="float-emoji e5">⚽</div>
+                <div class="float-emoji e6">🏆</div>
+            </div>
+            <div class="slide-content title-content">
+                <div class="title-badge">🎯 Training Activity</div>
+                <h1 class="main-title">Guess the<br><span class="gradient-text">Famous Person</span></h1>
+                <p class="subtitle">Fun Non-Technical Activity</p>
+                <div class="title-divider"></div>
+                <p class="footer-info">12th March '26 &nbsp;|&nbsp; Tousif Raza &nbsp;|&nbsp; Head of Technical Operations</p>
+            </div>
+        </section>
+
+        <!-- ========== SLIDE 2: HOW IT WORKS ========== -->
+        <section class="slide slide-rules" data-slide="1">
+            <div class="slide-content">
+                <div class="section-badge">📋 Let's Learn</div>
+                <h2>How It Works</h2>
+                <div class="flow-cards">
+                    <div class="flow-card">
+                        <div class="flow-icon">📸</div>
+                        <div class="flow-step">Step 1</div>
+                        <p>Photo is shown to the <strong>audience</strong></p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-card">
+                        <div class="flow-icon">🙈</div>
+                        <div class="flow-step">Step 2</div>
+                        <p>Participant is <strong>blindfolded</strong></p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-card">
+                        <div class="flow-icon">💡</div>
+                        <div class="flow-step">Step 3</div>
+                        <p>Trainer reads <strong>hints</strong> one by one</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-card">
+                        <div class="flow-icon">🎯</div>
+                        <div class="flow-step">Step 4</div>
+                        <p>Participant <strong>guesses</strong> the person!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SLIDE 3: GAME RULES ========== -->
+        <section class="slide slide-rules" data-slide="2">
+            <div class="slide-content">
+                <div class="section-badge">📜 Rules</div>
+                <h2>Game Rules</h2>
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-number">5</div>
+                        <p>Maximum <strong>hints</strong> per person</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-number">3</div>
+                        <p><strong>Attempts</strong> to guess correctly</p>
+                    </div>
+                    <div class="rule-card accent">
+                        <div class="rule-icon">⚡</div>
+                        <p>Guess early → <strong>Bonus Points!</strong></p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">🔓</div>
+                        <p>No one guesses → <strong>Answer Revealed</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SLIDE 4: SCORING SYSTEM ========== -->
+        <section class="slide slide-scoring" data-slide="3">
+            <div class="slide-content">
+                <div class="section-badge">🏅 Points</div>
+                <h2>Scoring System</h2>
+                <div class="scoring-table">
+                    <div class="score-row gold">
+                        <div class="score-medal">🥇</div>
+                        <div class="score-detail">
+                            <span class="score-when">Guess in Hint 1–2</span>
+                            <span class="score-points">20 points</span>
+                        </div>
+                        <div class="score-bar"><div class="bar-fill" style="width:100%"></div></div>
+                    </div>
+                    <div class="score-row silver">
+                        <div class="score-medal">🥈</div>
+                        <div class="score-detail">
+                            <span class="score-when">Guess in Hint 3–4</span>
+                            <span class="score-points">10 points</span>
+                        </div>
+                        <div class="score-bar"><div class="bar-fill" style="width:50%"></div></div>
+                    </div>
+                    <div class="score-row bronze">
+                        <div class="score-medal">🥉</div>
+                        <div class="score-detail">
+                            <span class="score-when">Guess in Hint 5</span>
+                            <span class="score-points">5 points</span>
+                        </div>
+                        <div class="score-bar"><div class="bar-fill" style="width:25%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SLIDE 5: LET'S BEGIN ========== -->
+        <section class="slide slide-begin" data-slide="4">
+            <div class="slide-content">
+                <div class="begin-icon">🎬</div>
+                <h2 class="begin-title">Are You Ready?</h2>
+                <p class="begin-sub">Blindfold the participant...<br>The show is about to begin!</p>
+                <div class="pulse-ring"></div>
+            </div>
+        </section>
+
+        <!-- ===== ROUNDS ARE INJECTED BY JAVASCRIPT ===== -->
+
+    </div>
+
+    <!-- Countdown Overlay -->
+    <div class="countdown-overlay" id="countdownOverlay">
+        <div class="countdown-number" id="countdownNumber">3</div>
+    </div>
+
+    <!-- Sound effects (Web Audio API used in JS) -->
+
+    <script src="script.js"></script>
+</body>
+</html>
